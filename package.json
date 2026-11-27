@@ -1,0 +1,32 @@
+{
+  "name": "payload-multitenant",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/cms",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n cms,web -c blue,magenta \"cd apps/cms && bun run dev\" \"cd apps/web && bun run dev\"",
+    "dev:cms": "cd apps/cms && bun run dev",
+    "dev:web": "cd apps/web && bun run dev",
+    "build": "cd apps/cms && bun run build && cd ../web && bun run build",
+    "start": "concurrently -n cms,web -c blue,magenta \"cd apps/cms && bun run start\" \"cd apps/web && bun run start\"",
+    "check": "cd apps/cms && bun run typecheck && cd ../web && bun run check",
+    "seed": "cd apps/cms && bun run seed",
+    "migrate": "cd apps/cms && bun run migrate",
+    "generate:types": "cd apps/cms && bun run generate:types",
+    "wacss:prepare": "bun install --cwd node_modules/wacss --ignore-scripts && bun run --cwd node_modules/wacss generate:tokens && bun scripts/compile-wacss-button.ts",
+    "postinstall": "bun run wacss:prepare"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "concurrently": "10.0.7",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "svelte": "5.59.2",
+    "wacss": "github:consoleillusion/wacss#dcff39c54101e5e9d5af43d9cd39646d526079be"
+  }
+}

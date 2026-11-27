@@ -1,0 +1,14 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "types": ["astro/client"],
+    "allowJs": true,
+    "baseUrl": ".",
+    "paths": {
+      "wacss": ["../../node_modules/wacss"],
+      "wacss/*": ["../../node_modules/wacss/*"]
+    }
+  },
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist"]
+}

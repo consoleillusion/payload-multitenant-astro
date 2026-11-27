@@ -1,0 +1,25 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro'
+import { findNavigation, findPosts } from '../../lib/queries'
+
+const tenant = Astro.locals.tenant
+if (!tenant) return new Response('Tenant not found', { status: 404 })
+
+const posts = await findPosts(tenant)
+const navigation = await findNavigation(tenant)
+---
+
+<SiteLayout tenant={tenant} navigation={navigation} title={`Posts — ${tenant.name}`}>
+  <section class="block">
+    <h1>Posts</h1>
+    <ul class="post-list">
+      {posts.map((post) => (
+        <li>
+          <a href={`/posts/${post.slug}`}>{post.title}</a>
+          {post.publishedAt && <time datetime={post.publishedAt}>{post.publishedAt.slice(0, 10)}</time>}
+          {post.excerpt && <p>{post.excerpt}</p>}
+        </li>
+      ))}
+    </ul>
+  </section>
+</SiteLayout>

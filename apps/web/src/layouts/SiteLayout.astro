@@ -1,0 +1,64 @@
+---
+import 'wacss/dist/wacss.css'
+import '../styles/global.css'
+import type { TenantSummary } from '../lib/tenants'
+
+interface NavItem {
+  href?: string | null
+  label?: string | null
+}
+
+interface Props {
+  description?: string
+  navigation?: { items?: NavItem[] | null } | null
+  preview?: boolean
+  tenant?: TenantSummary
+  title?: string
+}
+
+const {
+  description,
+  navigation,
+  preview = false,
+  tenant,
+  title = tenant?.name || 'Multitenant site',
+} = Astro.props
+---
+
+<!doctype html>
+<html lang="en" data-mode="light" data-palette="kinari">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description || tenant?.tagline || ''} />
+    <title>{title}</title>
+    {preview && <meta name="robots" content="noindex, nofollow" />}
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="inner">
+        <div>
+          <a class="brand" href="/">{tenant?.name || 'Site'}</a>
+          {tenant?.tagline && <p class="tagline">{tenant.tagline}</p>}
+        </div>
+        <nav aria-label="Main navigation">
+          <ul>
+            {(navigation?.items || []).map((item) => (
+              <li><a href={item.href || '#'}>{item.label || 'Link'}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="inner">
+        <p class="tagline">Managed in Payload · Rendered with Astro</p>
+      </div>
+    </footer>
+  </body>
+</html>

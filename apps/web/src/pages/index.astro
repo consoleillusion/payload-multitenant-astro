@@ -1,0 +1,25 @@
+---
+import LivePage from '../components/LivePage.astro'
+import SiteLayout from '../layouts/SiteLayout.astro'
+import { findNavigation, findPage } from '../lib/queries'
+
+const tenant = Astro.locals.tenant
+if (!tenant) return new Response('Tenant not found', { status: 404 })
+
+const preview = Astro.url.searchParams.get('preview') === '1'
+const page = await findPage(tenant, 'home', preview)
+if (!page) return new Response('Home page not found', { status: 404 })
+
+const navigation = await findNavigation(tenant)
+const serverURL = process.env.PAYLOAD_SERVER_URL || ''
+---
+
+<SiteLayout
+  tenant={tenant}
+  navigation={navigation}
+  preview={preview}
+  title={(page.meta as { title?: string } | undefined)?.title || tenant.name}
+  description={(page.meta as { description?: string } | undefined)?.description || tenant.tagline || ''}
+>
+  <LivePage document={page as unknown as Record<string, unknown>} serverURL={serverURL} preview={preview} />
+</SiteLayout>

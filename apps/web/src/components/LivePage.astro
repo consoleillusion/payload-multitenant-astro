@@ -1,0 +1,33 @@
+---
+import { renderBlocksForServer } from '../lib/render-blocks.server'
+
+interface Props {
+  depth?: number
+  document: Record<string, unknown> | null | undefined
+  preview?: boolean
+  serverURL: string
+}
+
+const { depth = 1, document, preview = false, serverURL } = Astro.props
+const body = await renderBlocksForServer(document?.layout, serverURL)
+const json = JSON.stringify(document || {}).replaceAll('<', '\\u003c')
+---
+
+{preview ? (
+  <>
+    <div
+      id="preview-root"
+      data-depth={depth}
+      data-server-url={serverURL}
+      set:html={body}
+    />
+    <script type="application/json" id="preview-data" is:inline set:html={json}></script>
+    <script>
+      import { mountLivePreview } from '../live/preview'
+
+      mountLivePreview()
+    </script>
+  </>
+) : (
+  <div set:html={body} />
+)}

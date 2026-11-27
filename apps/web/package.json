@@ -1,0 +1,34 @@
+{
+  "name": "@agency/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host --port ${PUBLIC_WEB_PORT:-4321}",
+    "build": "astro build",
+    "start": "bun ./start.mjs",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@agency/cms": "workspace:*",
+    "@astrojs/node": "11.1.14",
+    "@libsql/client": "0.14.0",
+    "@payloadcms/live-preview": "3.94.2",
+    "astro": "7.4.13",
+    "cookie": "2.0.2",
+    "detect-libc": "2.0.2",
+    "dotenv": "18.0.10",
+    "drizzle-kit": "0.31.7",
+    "drizzle-orm": "0.45.2",
+    "escape-html": "1.0.3",
+    "payload": "3.94.2",
+    "semver": "7.8.6",
+    "send": "1.2.1",
+    "uuid": "13.0.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.6",
+    "typescript": "5.9.3"
+  }
+}
