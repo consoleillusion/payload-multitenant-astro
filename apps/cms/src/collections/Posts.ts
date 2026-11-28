@@ -26,7 +26,13 @@ export const Posts: CollectionConfig = {
     },
     { name: 'excerpt', type: 'textarea' },
     { name: 'publishedAt', type: 'date', defaultValue: () => new Date().toISOString() },
-    { name: 'layout', type: 'blocks', blocks: pageBlocks, minRows: 1 },
+    {
+      name: 'layout',
+      type: 'blocks',
+      admin: { initCollapsed: true },
+      blocks: pageBlocks,
+      minRows: 1,
+    },
   ],
   versions: { drafts: true },
 }
